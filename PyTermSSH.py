@@ -7,7 +7,7 @@ from mono import Terminal
 import json
 import pathlib
 import mono.terminal as mono_terminal
-from loader import loader
+from loader import loader,file_path
 
 orginial_strip=mono_terminal.strip_ansi_escape_sequences
 def strip_osc(text):
@@ -17,7 +17,7 @@ mono_terminal.strip_ansi_escape_sequences = strip_osc
 input_start="1.0"
 recived=""
 PROMPT_MARKER="__PYSSH_PROMPT__"
-file=pathlib.Path("sessions_ID.json")
+file=file_path
 if not file.exists() or file.stat().st_size==0:
     file.write_text("{}")
 class SSH_adapter:

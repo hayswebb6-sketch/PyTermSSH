@@ -1,0 +1,6 @@
+# PyTermSSH runtime dependencies
+paramiko>=3.4
+keyring>=24
+pyte>=0.8
+pywinpty>=2.0; sys_platform == "win32"
+ptyprocess>=0.7; sys_platform != "win32"
